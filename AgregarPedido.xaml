@@ -1,0 +1,41 @@
+﻿<Window x:Class="practicaSemSiete.AgregarPedido"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nuevo Pedido"
+        Height="400" Width="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Background="#F8F8E8" Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="10">
+            <TextBlock Text="Ingrese los datos del nuevo pedido:" FontWeight="Bold" Margin="0 0 0 10"/>
+
+            <Label Content="ID del Cliente:"/>
+            <TextBox x:Name="txtCliente" IsReadOnly="True" Width="250" Margin="0 0 0 10"/>
+
+            <Label Content="Fecha del Pedido:"/>
+            <DatePicker x:Name="dpPedido" SelectedDate="{x:Static sys:DateTime.Now}" Width="250" Margin="0 0 0 10"
+                        xmlns:sys="clr-namespace:System;assembly=mscorlib"/>
+
+            <Label Content="Fecha Requerida:"/>
+            <DatePicker x:Name="dpRequerida" Width="250" Margin="0 0 0 10"/>
+
+            <Label Content="Flete (Freight):"/>
+            <TextBox x:Name="txtFlete" Width="100" Margin="0 0 0 10"/>
+
+            <Label Content="Ciudad de Envío:"/>
+            <TextBox x:Name="txtCiudadEnvio" Width="250" Margin="0 0 0 10"/>
+        </StackPanel>
+
+  
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 10 0 0">
+            <Button Content="✅ Guardar" Width="100" Margin="5" Click="BtnGuardar_Click"/>
+            <Button Content="❌ Cancelar" Width="100" Margin="5" Click="BtnCancelar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
